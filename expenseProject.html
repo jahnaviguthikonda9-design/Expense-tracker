@@ -82,41 +82,100 @@
     </div>
     <div class="footer"></div>
 
-
     <script>
+        let transactionTable = document.getElementById("tr-table")
 
-        let totalIncome = 0;
-        let totalExpense = 0;
+        function addRow() {
 
-
-        function addbtn() {
             let Date = document.getElementById("date-input").value
             let Amount = document.getElementById("amount-input").value
-            let type = document.getElementById("tr-type").value
-            console.log(Date, Amount, type);
-            if (type === "income") {
-                totalIncome += amount;
-            }
-            else if (type === "expense") {
-                totalExpense += amount;
-            }
+            let Type = document.getElementsByClassName("tr-type")[0].value
 
-            updateTotals();
+            console.log(Date, Amount, Type)
 
+            let row = document.createElement("tr")
+
+            let dateCell = document.createElement("td")
+            dateCell.innerText = Date
+
+            let amountCell = document.createElement("td")
+            amountCell.innerText = Amount
+
+            let trCell = document.createElement("td")
+            trCell.innerText = Type
+
+            let actionCell = document.createElement("td")
+            let deleteBtn = document.createElement("button")
+            deleteBtn.innerText = "Delete"
+            deleteBtn.onclick = () => deleteRow(row)
+            actionCell.appendChild(deleteBtn)
+
+            row.appendChild(dateCell)
+            row.appendChild(amountCell)
+            row.appendChild(trCell)
+            row.appendChild(actionCell)
+
+            transactionTable.appendChild(row)
+
+            let totalIncome = document.getElementById("ti").innerText
+            let totalExpense = document.getElementById("te").innerText
+            let totalBalance = document.getElementById("tb").innerText
+
+            console.log(totalIncome, totalExpense, totalBalance)
+
+            if (Type == "income") {
+                if (totalIncome == 0) {
+                    document.getElementById("ti").innerText = parseInt(Amount)
+                } else {
+                    document.getElementById("ti").innerText =
+                        parseInt(totalIncome) + parseInt(Amount)
+                }
+
+                if (totalBalance == 0) {
+                    document.getElementById("tb").innerText = parseInt(Amount)
+                } else {
+                    document.getElementById("tb").innerText =
+                        parseInt(totalBalance) + parseInt(Amount)
+                }
+
+            } else if (Type == "expense") {
+                if (totalExpense == 0) {
+                    document.getElementById("te").innerText = parseInt(Amount)
+                } else {
+                    document.getElementById("te").innerText =
+                        parseInt(totalExpense) + parseInt(Amount)
+                }
+
+                if (totalBalance == 0) {
+                    document.getElementById("tb").innerText = -parseInt(Amount)
+                } else {
+                    document.getElementById("tb").innerText =
+                        parseInt(totalBalance) - parseInt(Amount)
+                }
+            }
         }
 
+        function deleteRow(dltRow) {
 
-        if (!date || Amount <= 0 || !type) {
-            alert("Invalid details")
-            return;
+            let Amount = parseInt(dltRow.cells[1].innerText)
+            let Type = dltRow.cells[2].innerText
+
+            let totalIncome = parseInt(document.getElementById("ti").innerText)
+            let totalExpense = parseInt(document.getElementById("te").innerText)
+            let totalBalance = parseInt(document.getElementById("tb").innerText)
+
+            if (Type == "income") {
+                document.getElementById("ti").innerText = totalIncome - Amount
+                document.getElementById("tb").innerText = totalBalance - Amount
+            } else if (Type == "expense") {
+                document.getElementById("te").innerText = totalExpense - Amount
+                document.getElementById("tb").innerText = totalBalance + Amount
+            }
+
+            dltRow.remove()
         }
-
-
-
-
-
-
     </script>
+
 </body>
 
 </html>
