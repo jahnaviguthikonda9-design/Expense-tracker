@@ -1,70 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense tracker</title>
+    <title>Expense Tracker</title>
 
     <style>
-        * {
-            background-color: #72B0AB
+        body {
+            background-color: #013328;
+            margin: 0;
         }
 
         .header {
             text-align: center;
-            background-color: #FDC1B4;
+            background-color: saddlebrown;
+            padding: 15px;
+            color: #02271f;
+        }
+
+        .main-container {
+            padding: 30px;
+        }
+
+        .inputs-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px rgb(0, 0, 0);
+        }
+
+        .cards {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            background-color: saddlebrown;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .card-text {
+            font-size: 30px;
+        }
+
+        .tr-table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            padding: 12px;
+        }
+
+        th {
+            background-color: saddlebrown;
         }
     </style>
 </head>
 
 <body>
+
     <div class="header">
         <h1>EXPENSE TRACKER</h1>
     </div>
+
     <div class="main-container">
 
-
         <div class="inputs-container">
+
             <input type="date" id="date-input">
-            <input type="number" id="amount-input">
+
+            <input type="number" id="amount-input"
+                placeholder="Enter Amount" min="0.01" step="0.01">
+
             <select name="select-tr" id="tr-type">
-                <option value="select">Select</option>
-                <option value="Income">Income</option>
-                <option value="Expense">Expense</option>
+                <option value="">Select</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
             </select>
-            <button onclick="addbtn()" class="addbtn">+</button>
+
+            <button onclick="addRow()" class="addbtn">+</button>
+
         </div>
 
-        <div class="card">
-            <h4>Total Income</h4>
-            <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                    class="bi bi-currency-rupee" viewBox="0 0 16 16">
-                    <path
-                        d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z" />
-                </svg><span id="ti">0</span></h3>
-        </div>
+        <div class="cards">
 
-        <div class="card">
-            <h4>Total Expense</h4>
-            <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                    class="bi bi-currency-rupee" viewBox="0 0 16 16">
-                    <path
-                        d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z" />
-                </svg><span id="ti">0</span></h3>
-        </div>
+            <div class="card">
+                <h4>Total Income</h4>
+                <h3 class="card-text">₹<span id="ti">0</span></h3>
+            </div>
 
-        <div class="card">
-            <h4>Total Balance</h4>
-            <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
-                    class="bi bi-currency-rupee" viewBox="0 0 16 16">
-                    <path
-                        d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z" />
-                </svg><span id="ti">0</span></h3>
+            <div class="card">
+                <h4>Total Expense</h4>
+                <h3 class="card-text">₹<span id="te">0</span></h3>
+            </div>
+
+            <div class="card">
+                <h4>Total Balance</h4>
+                <h3 class="card-text">₹<span id="tb">0</span></h3>
+            </div>
+
         </div>
 
         <div class="tr-table-container">
-            <table id="tr-table" border="2">
+
+            <table id="tr-table">
+
                 <thead>
                     <tr>
                         <th>Date</th>
@@ -73,25 +133,43 @@
                         <th>Action</th>
                     </tr>
                 </thead>
-                <tbody>
 
+                <tbody>
                 </tbody>
+
             </table>
+
         </div>
 
     </div>
+
     <div class="footer"></div>
 
     <script>
-        let transactionTable = document.getElementById("tr-table")
+
+        let transactionTable = document.getElementById("tr-table").tBodies[0]
 
         function addRow() {
 
             let Date = document.getElementById("date-input").value
             let Amount = document.getElementById("amount-input").value
-            let Type = document.getElementsByClassName("tr-type")[0].value
+            let Type = document.getElementById("tr-type").value
 
             console.log(Date, Amount, Type)
+
+            if (!Date || !Amount || Number(Amount) <= 0 || !Type
+                || !document.getElementById("amount-input").checkValidity()) {
+
+                alert("Please enter valid details")
+                return
+            }
+
+            let Balance = Number(document.getElementById("tb").innerText)
+
+            if (Type == "expense" && Number(Amount) > Balance) {
+                alert("Insufficient balance!")
+                return
+            }
 
             let row = document.createElement("tr")
 
@@ -106,8 +184,10 @@
 
             let actionCell = document.createElement("td")
             let deleteBtn = document.createElement("button")
+
             deleteBtn.innerText = "Delete"
             deleteBtn.onclick = () => deleteRow(row)
+
             actionCell.appendChild(deleteBtn)
 
             row.appendChild(dateCell)
@@ -124,56 +204,72 @@
             console.log(totalIncome, totalExpense, totalBalance)
 
             if (Type == "income") {
+
                 if (totalIncome == 0) {
-                    document.getElementById("ti").innerText = parseInt(Amount)
+                    document.getElementById("ti").innerText =
+                        Number(Amount).toFixed(2)
                 } else {
                     document.getElementById("ti").innerText =
-                        parseInt(totalIncome) + parseInt(Amount)
+                        (Number(totalIncome) + Number(Amount)).toFixed(2)
                 }
 
                 if (totalBalance == 0) {
-                    document.getElementById("tb").innerText = parseInt(Amount)
+                    document.getElementById("tb").innerText =
+                        Number(Amount).toFixed(2)
                 } else {
                     document.getElementById("tb").innerText =
-                        parseInt(totalBalance) + parseInt(Amount)
+                        (Number(totalBalance) + Number(Amount)).toFixed(2)
                 }
 
             } else if (Type == "expense") {
+
                 if (totalExpense == 0) {
-                    document.getElementById("te").innerText = parseInt(Amount)
+                    document.getElementById("te").innerText =
+                        Number(Amount).toFixed(2)
                 } else {
                     document.getElementById("te").innerText =
-                        parseInt(totalExpense) + parseInt(Amount)
+                        (Number(totalExpense) + Number(Amount)).toFixed(2)
                 }
 
-                if (totalBalance == 0) {
-                    document.getElementById("tb").innerText = -parseInt(Amount)
-                } else {
-                    document.getElementById("tb").innerText =
-                        parseInt(totalBalance) - parseInt(Amount)
-                }
+                document.getElementById("tb").innerText =
+                    (Number(totalBalance) - Number(Amount)).toFixed(2)
             }
         }
 
         function deleteRow(dltRow) {
 
-            let Amount = parseInt(dltRow.cells[1].innerText)
+            let Amount = Number(dltRow.cells[1].innerText)
             let Type = dltRow.cells[2].innerText
 
-            let totalIncome = parseInt(document.getElementById("ti").innerText)
-            let totalExpense = parseInt(document.getElementById("te").innerText)
-            let totalBalance = parseInt(document.getElementById("tb").innerText)
+            let totalIncome = Number(document.getElementById("ti").innerText)
+            let totalExpense = Number(document.getElementById("te").innerText)
+            let totalBalance = Number(document.getElementById("tb").innerText)
+
+            if (Type == "income" && Amount > totalBalance) {
+                alert("Cannot delete income. Insufficient balance!")
+                return
+            }
 
             if (Type == "income") {
-                document.getElementById("ti").innerText = totalIncome - Amount
-                document.getElementById("tb").innerText = totalBalance - Amount
+
+                document.getElementById("ti").innerText =
+                    (totalIncome - Amount).toFixed(2)
+
+                document.getElementById("tb").innerText =
+                    (totalBalance - Amount).toFixed(2)
+
             } else if (Type == "expense") {
-                document.getElementById("te").innerText = totalExpense - Amount
-                document.getElementById("tb").innerText = totalBalance + Amount
+
+                document.getElementById("te").innerText =
+                    (totalExpense - Amount).toFixed(2)
+
+                document.getElementById("tb").innerText =
+                    (totalBalance + Amount).toFixed(2)
             }
 
             dltRow.remove()
         }
+
     </script>
 
 </body>
