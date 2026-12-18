@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense tracker</title>
+
+    <style>
+        * {
+            background-color: #72B0AB
+        }
+
+        .header {
+            text-align: center;
+            background-color: #FDC1B4;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>EXPENSE TRACKER</h1>
+    </div>
+    <div class="main-container">
+
+
+        <div class="inputs-container">
+            <input type="date" id="date-input">
+            <input type="number" id="amount-input">
+            <select name="select-tr" id="tr-type">
+                <option value="select">Select</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+            <button onclick="addbtn()" class="addbtn">+</button>
+        </div>
+
+        <div class="card">
+            <h4>Total Income</h4>
+            <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                    <path
+                        d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z" />
+                </svg><span id="ti">0</span></h3>
+        </div>
+
+        <div class="card">
+            <h4>Total Expense</h4>
+            <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                    <path
+                        d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z" />
+                </svg><span id="ti">0</span></h3>
+        </div>
+
+        <div class="card">
+            <h4>Total Balance</h4>
+            <h3 class="card-text"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                    class="bi bi-currency-rupee" viewBox="0 0 16 16">
+                    <path
+                        d="M4 3.06h2.726c1.22 0 2.12.575 2.325 1.724H4v1.051h5.051C8.855 7.001 8 7.558 6.788 7.558H4v1.317L8.437 14h2.11L6.095 8.884h.855c2.316-.018 3.465-1.476 3.688-3.049H12V4.784h-1.345c-.08-.778-.357-1.335-.793-1.732H12V2H4z" />
+                </svg><span id="ti">0</span></h3>
+        </div>
+
+        <div class="tr-table-container">
+            <table id="tr-table" border="2">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Transaction Type</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <div class="footer"></div>
+
+
+    <script>
+
+        let totalIncome = 0;
+        let totalExpense = 0;
+
+
+        function addbtn() {
+            let Date = document.getElementById("date-input").value
+            let Amount = document.getElementById("amount-input").value
+            let type = document.getElementById("tr-type").value
+            console.log(Date, Amount, type);
+            if (type === "income") {
+                totalIncome += amount;
+            }
+            else if (type === "expense") {
+                totalExpense += amount;
+            }
+
+            updateTotals();
+
+        }
+
+
+        if (!date || Amount <= 0 || !type) {
+            alert("Invalid details")
+            return;
+        }
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
